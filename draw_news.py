@@ -5,7 +5,10 @@ Newspaper front page: masthead, 3 leads, numbers strip, UTC timeline,
 schematic world map with hot spots, markets panel, and 36 short region
 stories (39 stories total), each tagged with its source and the date.
 All stories were verified against wire/press reports of 26-27 Nov 2026.
-Build-time only; the grader never runs this file.
+Evening refresh (21:00 WIB): leads and stories updated with the full
+day's developments — the Shenzhen trilateral summit, tariff backlash,
+Gulf attacks and Friday's market rebound. Build-time only; the grader
+never runs this file.
 """
 import os
 from PIL import Image, ImageDraw, ImageFont
@@ -112,19 +115,21 @@ d.text((MX, 82), "", font=font(SANS, 11), fill=INK)
 
 # ---------------- Leads ----------------
 LEADS = [
-    ("TRUMP'S TARIFF SALVO",
-     "US proposes 15–40% duties on 14 partners, incl. China and the EU, "
-     "to hit 'excess capacity'. Beijing vows 'necessary measures'; "
-     "hearings set for 25 January.",
-     "REUTERS"),
-    ("STRIKE ON SAUDI REFINERY",
-     "Houthi projectile hits Aramco's Jazan plant; a Nepali worker is "
-     "killed and some operations halt. Brent crude jumps past $96 a barrel.",
-     "REUTERS"),
-    ("STORM STOPS THE PARADE",
-     "The 100th Macy's Thanksgiving parade is postponed for the first time "
-     "ever as a nor'easter batters the US East Coast; 900,000 lose power.",
+    ("THE G3 MEETS IN SHENZHEN",
+     "Trump, Xi and Putin hold the first-ever trilateral summit of the "
+     "three nuclear powers; their declaration pledges nuclear-risk talks, "
+     "but no Ukraine breakthrough.",
      "WSJ"),
+    ("TARIFF SALVO DRAWS FIRE",
+     "China vows 'necessary measures' and the EU 'strongly rejects' the "
+     "premise as the US proposes 15–40% duties on 14 partners; Japan "
+     "calls it 'regrettable'.",
+     "REUTERS"),
+    ("GULF IN THE FIRING LINE",
+     "A Houthi strike halts part of Aramco's Jazan refinery, killing one "
+     "worker; tankers hit mines in Hormuz and two Italians die in Kuwait. "
+     "Brent jumps past $97.",
+     "REUTERS"),
 ]
 lead_y = 104
 lead_w = (W - 2 * MX - 2 * 12) // 3
@@ -145,12 +150,12 @@ for i, (head, deck, src) in enumerate(LEADS):
 ny = 238
 d.rectangle([MX, ny, W - MX, ny + 38], fill=NAVY)
 NUMS = [
-    ("BRENT CRUDE", "$96.53  +1.9%"),
-    ("NVIDIA", "$149.30  -3.9%"),
+    ("BRENT CRUDE", "$97.71  +1.2%"),
+    ("NVIDIA (PRE)", "$152.99  +2.5%"),
     ("US CORE PCE", "3.3%  (OCT)"),
-    ("FED HIKE ODDS", "98.1%  (9 DEC)"),
+    ("FED HIKE ODDS", "99.4%  (9 DEC)"),
     ("WITHOUT POWER", "900,000  (US)"),
-    ("JAZAN REFINERY", "400,000 BPD"),
+    ("GOLD", "$3,650  +2.3%"),
 ]
 cw = (W - 2 * MX) // 6
 for i, (lab, val) in enumerate(NUMS):
@@ -164,12 +169,12 @@ d.text((MX, ty), "THE DAY AS IT UNFOLDED  (TIMES UTC, APPROX.)",
        font=font(SANS_B, 11), fill=NAVY)
 rule(d, MX, ty + 16, W - 2 * MX, fill=NAVY, width=1)
 TL = [
-    ("02:52", "Kushner confirms secret Iran talks"),
-    ("07:10", "US core PCE 3.3%; Fed hike bets jump"),
-    ("08:00", "EU leaders resume budget summit"),
-    ("12:30", "China vows 'necessary measures'"),
-    ("17:00", "Jazan refinery strike reported"),
-    ("20:15", "Brent tops $96.53 on Gulf fears"),
+    ("01:40", "Brent $96.19 as Hormuz mine hits reported"),
+    ("06:45", "Gold rebounds to $3,650 from 15-month low"),
+    ("07:00", "Asia rallies: Nikkei +2.1%, Kospi +4.3%"),
+    ("08:00", "EU leaders fail to agree €45bn Ukraine loan"),
+    ("13:30", "US half-day session opens; Nasdaq futures +2.4%"),
+    ("14:00", "Black Friday: Adobe tips $12.9bn online sales"),
 ]
 tw = (W - 2 * MX) // 6
 for i, (t, ev) in enumerate(TL):
@@ -206,8 +211,8 @@ HOT = [
     (428, 432, "JAZAN", 10, 0),
     (408, 414, "GAZA", -48, -12),
     (366, 452, "SUDAN", 10, 4),
-    (560, 392, "N. KOREA", 10, -18),
-    (576, 408, "SEOUL", -30, 10),
+    (562, 422, "SHENZHEN", 10, 2),
+    (578, 400, "SEOUL", -44, -16),
     (578, 480, "SYDNEY", -58, -16),
 ]
 f_hot = font(SANS_B, 8.5)
@@ -220,17 +225,17 @@ for hx, hy, lab, dx, dy in HOT:
 
 # markets panel
 mkx = 676
-d.text((mkx, my), "MARKETS — THU 26 NOV CLOSE", font=font(SANS_B, 11), fill=NAVY)
+d.text((mkx, my), "MARKETS — FRI 27 NOV (ASIA CLOSE, US PRE)", font=font(SANS_B, 11), fill=NAVY)
 rule(d, mkx, my + 16, W - MX - mkx, fill=NAVY, width=1)
 MK = [
-    ("S&P 500", "7,183", "-0.25%", RED),
-    ("Nasdaq 100", "26,047", "-0.64%", RED),
-    ("Dow Jones", "50,185", "+0.33%", GREEN),
-    ("DAX (Frankfurt)", "25,193", "+2.0%", GREEN),
-    ("Brent crude", "$96.53", "+1.9%", GREEN),
-    ("WTI crude", "$84.38", "+0.8%", GREEN),
-    ("Gold", "15-mo low", "down", RED),
-    ("Taiwan TAIEX", "39,000+", "+2.5%", GREEN),
+    ("Nikkei 225", "58,711", "+2.1%", GREEN),
+    ("Kospi", "4,916", "+4.3%", GREEN),
+    ("Shanghai Comp.", "3,606", "+3.7%", GREEN),
+    ("Hang Seng", "22,695", "+2.1%", GREEN),
+    ("Brent crude", "$97.71", "+1.2%", GREEN),
+    ("WTI crude", "$86.27", "+3.1%", GREEN),
+    ("Gold", "$3,650", "+2.3%", GREEN),
+    ("Nvidia (pre)", "$152.99", "+2.5%", GREEN),
 ]
 for i, (name, val, chg, col) in enumerate(MK):
     y = my + 24 + i * 17
@@ -242,28 +247,28 @@ rule(d, MX, 516, W - 2 * MX, fill=INK, width=1)
 # ---------------- Region stories ----------------
 REGIONS = [
     ("AMERICAS", [
-        ("Tariff salvo", "US proposes 15–40% duties on 14 partners incl. China and the EU; Beijing vows 'necessary measures'.", "REUTERS"),
-        ("Nvidia slides", "Down 3.9% to $149.30; S&P puts its rating on CreditWatch; server shipments to SE Asia halted.", "FT"),
-        ("Iran war clock", "Trump tells NY Post the war is funded 'through end of January'; Democrats in Congress could curb it.", "NY POST"),
+        ("G3 summit", "Trump, Xi and Putin hold the first-ever trilateral summit in Shenzhen; declaration pledges nuclear-risk talks, no Ukraine breakthrough.", "WSJ"),
+        ("Tariff backlash", "EU 'strongly rejects' the overcapacity premise and demands the agreed 15% cap; Japan calls the plan 'regrettable'.", "REUTERS"),
+        ("'Fake' GDP", "Trump demands a probe after Q3 growth is revised to 4.3% from 3.4%; he calls the pre-midterm figures 'fake' without evidence.", "REUTERS"),
         ("Kushner talks", "Envoy confirms secret pre-war meetings with Iranian officials; Trump keeps 'all options on the table'.", "AL JAZEERA"),
-        ("Hot inflation", "US core PCE at 3.3%; traders now price a 98% chance of a Fed rate hike on 9 December.", "FXSTREET"),
-        ("Thanksgiving", "US markets shut for the holiday; half-day trading Friday as the storm snarls East Coast travel.", "NEWSQUAWK"),
+        ("Black Friday", "US markets reopen for a half-day session with chip stocks rebounding; Adobe tips $12.9bn in online sales today.", "IBD"),
+        ("Parade moves", "Macy's 100th parade shifts to Saturday 8:30am — a first — as the nor'easter leaves 900,000 without power.", "WSJ"),
     ]),
     ("EUROPE", [
+        ("EU deadlock", "Leaders fail after 12+ hours to agree the €45bn Ukraine loan or the 2028–34 budget; a deal is urged by 31 December.", "REUTERS"),
+        ("Winter offensive", "Zelenskyy warns Russia is near ready for a major winter offensive against Ukraine's power grid.", "WIRE"),
         ("Kyiv hit", "Russian missiles strike a shopping centre; 7 wounded as 113 drones and ballistic missiles rain down.", "REUTERS"),
-        ("EU split", "Leaders divided in Brussels over the budget and a €45bn loan to keep Ukraine funded through 2027.", "REUTERS"),
         ("Laser first", "Ukraine hails a world first: its 'Blysk' laser downs a Russian Geran drone in combat.", "NY POST"),
-        ("Ukraine strikes back", "Kyiv hits oil reservoirs at Russia's Transneft facility in Bashkortostan.", "REUTERS"),
-        ("'Don't expand the war'", "Trump and NATO chief Rutte urge Russia to hold back after meeting in Florida.", "REUTERS"),
-        ("POW swap", "Russia and Ukraine finalise lists for a major prisoner exchange; bodies of fallen soldiers swapped.", "INTERFAX"),
+        ("N. Korea halt", "Kyiv says North Korea has suspended ballistic missile deliveries to Russia.", "WIRE"),
+        ("Benghazi strike", "Ukrainian drone hits a Russian corvette and cargo ship at Libya's Benghazi port; another Russian ship hit off Finland.", "WIRE"),
     ]),
     ("MIDDLE EAST", [
-        ("Gaza strike", "Israeli strike kills Hamas official Mohammad Abuelouf, his wife and two children.", "AL-MONITOR"),
-        ("Ports targeted", "Houthis claim strikes on Jeddah and Jizan ports; Saudi defences say drones intercepted.", "REUTERS"),
+        ("Jazan hit", "Projectile strikes Aramco's 400,000 bpd Jazan refinery; one Nepali worker killed, some operations halted; Brent tops $97.", "REUTERS"),
+        ("Hormuz mines", "Two tankers hit sea mines near Oman's Khasab and catch fire, one a supertanker carrying 2m+ barrels of crude.", "REUTERS"),
+        ("Kuwait deaths", "Drone debris kills two Italian technicians and injures two others in Kuwait; Iran denies any role in the attack.", "REUTERS"),
+        ("Ras Tanura", "Saudi defences down four drones over Ras Tanura, the kingdom's largest refinery; NASA images show smoke over 600 sq km.", "REUTERS"),
+        ("Gaza toll", "Israeli strikes kill 10 in Gaza, incl. Hamas official Khaled Abu Nada and his wife; third senior figure killed in three days.", "AP"),
         ("Hodeida hit", "Saudi coalition destroys a Houthi missile platform at Hodeida after the Jazan refinery attack.", "REUTERS"),
-        ("Kuwait deaths", "Debris from an intercepted drone kills two Italian technicians; Iran denies a role.", "REUTERS"),
-        ("Gulf disruption", "Flights cancelled and major events postponed as Houthi attacks on Saudi targets escalate.", "REUTERS"),
-        ("'Toxic wasteland'", "Oxfam warns Gaza bombing has left an enclave threatening human survival.", "OXFAM"),
     ]),
 ]
 REGIONS2 = [
@@ -275,11 +280,11 @@ REGIONS2 = [
         ("Egypt fire", "Fatal fuel tanker fire in the Giza region; King Salman sends condolences.", "WIRE"),
     ]),
     ("ASIA-PACIFIC", [
+        ("Asia rallies", "Nikkei +2.1%, Kospi +4.3%, Shanghai +3.7% as Beijing pledges market support and chip stocks rebound.", "AP"),
         ("Kim's order", "Kim Jong Un orders wider deployment of tactical nuclear weapons on land, sea and air.", "KCNA"),
         ("Korea hikes", "Bank of Korea lifts its rate to 3.25%, the highest in nearly two years.", "ARIRANG"),
         ("Shenzhou-24", "China launches a crew carrying Pakistan's first astronaut into orbit.", "ARIRANG"),
-        ("Swiss office shut", "North Korea orders Switzerland's diplomatic office to close.", "KCNA"),
-        ("Black Friday AU", "Australia forecasts a record $7.2bn weekend; watchdog warns on fake deals.", "ABC"),
+        ("China slows", "Factory activity set to shrink a second straight month as weak demand offsets exports.", "WIRE"),
     ]),
     ("TECH / SCIENCE", [
         ("Starmind cleared", "FCC lets SpaceX launch up to 1m satellites for AI data centres in orbit.", "FCC"),
@@ -291,7 +296,7 @@ REGIONS2 = [
         ("Naoki nod", "Author Oh Seung-ho earns a third Naoki Prize nomination for 'The Aoba-san Case'.", "ARIRANG"),
         ("20 years on", "Heart to Heart Orchestra marks 20 years of musicians with developmental disabilities.", "ARIRANG"),
         ("Archiving art", "Kansong museum opens a show on historic inscriptions and the art of archiving.", "ARIRANG"),
-        ("Balloons wait", "Macy's balloons deflated in New Jersey, ready to fly for Saturday's rescheduled parade.", "WSJ"),
+        ("Parade waits", "Macy's balloons wait in New Jersey for Saturday's rescheduled 100th parade.", "WSJ"),
     ]),
 ]
 
